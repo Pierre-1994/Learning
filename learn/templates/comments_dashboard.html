@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- MENU VERTICAL -->
+    <nav class="dashboard-menu">
+        <h2>Mon Dashboard</h2>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">🏠 Accueil</a></li>
+            <li><a href="{% url 'enrollments' %}">🎓 Mes cours</a></li>
+            <li><a href="{% url 'progression' %}">📊 Progression</a></li>
+            <li><a href="{% url 'certificats' %}">📜 Certificats</a></li>
+            <li><a href="{% url 'comments_dashboard' %}">💬 Commentaires</a></li>
+            <li><a href="{% url 'settings' %}">⚙️ Paramètres</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENU -->
+    <div class="dashboard-content">
+        <h1>Mes Commentaires</h1>
+
+        {% for comment in comments %}
+        <div class="card comment-card">
+            <h3>{{ comment.course.title }}</h3>
+            <p>{{ comment.content }}</p>
+            <small>Publié le {{ comment.created_at|date:"d M Y H:i" }}</small>
+            <div class="comment-actions">
+                <a href="#" class="btn btn-small">Modifier</a>
+                <a href="#" class="btn btn-small btn-danger">Supprimer</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>Vous n’avez encore publié aucun commentaire.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

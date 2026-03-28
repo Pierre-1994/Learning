@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Contact</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" placeholder="Nom"><br><br>
+    <input type="email" placeholder="Email"><br><br>
+    <textarea placeholder="Message"></textarea><br><br>
+    <button>Envoyer</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <!-- HEADER -->
+    <div class="checkout-header">
+        <h1>💳 Paiement du cours</h1>
+        <p>Vous achetez : <strong>{{ course.title }}</strong></p>
+    </div>
+
+    <!-- INFO DU COURS -->
+    <div class="course-info">
+        <img src="{{ course.image|default:'https://via.placeholder.com/400x200' }}" alt="{{ course.title }}">
+        <div class="details">
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description|truncatechars:150 }}</p>
+            <p><strong>Instructor:</strong> {{ course.instructor.username }}</p>
+            <p><strong>Prix:</strong> {% if course.price == 0 %} Gratuit {% else %} {{ course.price }} $ {% endif %}</p>
+        </div>
+    </div>
+
+    <!-- FORMULAIRE DE PAIEMENT -->
+    <div class="payment-form">
+        <h3>💰 Choisir votre mode de paiement</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <!-- Stripe -->
+            <button type="submit" name="payment_method" value="stripe" class="btn blue">
+                💳 Payer avec Stripe
+            </button>
+
+            <!-- MonCash -->
+            <button type="submit" name="payment_method" value="moncash" class="btn green">
+                📱 Payer avec MonCash
+            </button>
+        </form>
+    </div>
+
+    <!-- CONSEILS -->
+    <div class="checkout-tips">
+        <p>⚠️ Assurez-vous que vos informations sont correctes avant de procéder au paiement.</p>
+        <p>🎓 Après le paiement, vous pourrez accéder immédiatement aux leçons du cours.</p>
+    </div>
+
+</div>
+
+<!-- STYLES -->
+<style>
+.checkout-container {
+    max-width: 900px;
+    margin: auto;
+    background:#1e293b;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.checkout-header {
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.checkout-header h1 { font-size:28px; color:#6366f1; margin-bottom:10px; }
+.checkout-header p { font-size:16px; color:#cbd5f5; }
+
+.course-info {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.course-info img {
+    width:400px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    flex-shrink:0;
+}
+
+.course-info .details {
+    flex:1;
+}
+
+.course-info h2 { color:white; font-size:22px; margin-bottom:10px; }
+.course-info p { color:#cbd5f5; margin:5px 0; }
+
+.payment-form {
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.payment-form h3 {
+    color:#f59e0b;
+    margin-bottom:15px;
+}
+
+.payment-form .btn {
+    display:inline-block;
+    padding:12px 25px;
+    margin:10px 10px 0 0;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.payment-form .btn:hover {
+    transform:translateY(-3px);
+    opacity:0.9;
+}
+
+.btn.blue { background:#3b82f6; }
+.btn.blue:hover { background:#2563eb; }
+
+.btn.green { background:#22c55e; }
+.btn.green:hover { background:#16a34a; }
+
+.checkout-tips {
+    margin-top:30px;
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+    color:#fef3c7;
+    font-size:14px;
+}
+</style>
+
+{% endblock %}

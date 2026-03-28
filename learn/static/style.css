@@ -1,0 +1,249 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+}
+
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+
+
+/* MOBILE DESIGN */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+    iframe {
+        height: 200px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .btn {
+        display: block;
+        margin: 10px auto;
+        text-align: center;
+    }
+}
+
+
+
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+
+
+
+
+.dashboard-container {
+    display: flex;
+    min-height: 80vh;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-menu {
+    width: 250px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.dashboard-menu h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.dashboard-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.dashboard-menu ul li {
+    margin: 15px 0;
+}
+
+.dashboard-menu ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.dashboard-menu ul li a:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+}
+
+.dashboard-content h1 {
+    margin-bottom: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #fff;
+    color: #0072ff;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #e0e0e0;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .dashboard-menu {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .dashboard-menu ul {
+        display: flex;
+        gap: 10px;
+    }
+    .dashboard-content {
+        padding: 10px;
+    }
+}
+
+
+
+
+.comment-card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.comment-card h3 {
+    margin-top: 0;
+}
+
+.comment-actions {
+    margin-top: 10px;
+}
+
+.comment-actions .btn-small {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    border-radius: 6px;
+}
+
+.btn-danger {
+    background: #ff4d4d;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #ff1a1a;
+}
+
+/* Responsive menu vertical déjà défini dans dashboard.css */
+
+
+
+
+.card {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+
+
+
+.score-box {
+    background:#22c55e;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    text-align:center;
+    font-size:18px;
+}

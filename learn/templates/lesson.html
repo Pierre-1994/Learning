@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ lesson.title }}</h1>
+
+<div class="card">
+
+    <!-- VIDEO -->
+    <div style="text-align:center;">
+        <iframe width="100%" height="400"
+            src="{{ lesson.video_url }}"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <hr>
+
+    <!-- CONTENU -->
+    <h3>Description du cours</h3>
+    <p>
+        {{ lesson.content }}
+    </p>
+
+    <p>
+        Cette leçon fait partie d'un programme structuré pour vous aider à maîtriser
+        les compétences modernes en développement web, programmation et technologies numériques.
+        Continuez à apprendre et pratiquez régulièrement pour de meilleurs résultats.
+    </p>
+
+</div>
+
+        <h2>{{ lesson.title }}</h2>
+
+        <!-- VIDEO -->
+        {% if lesson.video %}
+            <video width="100%" controls>
+                <source src="{{ lesson.video.url }}">
+            </video>
+        {% elif lesson.video_url %}
+            <iframe src="{{ lesson.video_url }}" width="100%" height="400"></iframe>
+        {% endif %}
+
+        <!-- PDF -->
+        {% if lesson.document %}
+            <a href="{{ lesson.document.url }}" target="_blank">📄 Télécharger le document</a>
+        {% endif %}
+
+        <p>{{ lesson.content }}</p>
+
+<!-- COMMENTAIRES -->
+<div class="card">
+    <h2>Commentaires</h2>
+
+    {% for comment in comments %}
+        <div style="margin-bottom:15px;">
+            <strong>{{ comment.user.username }}</strong>
+            <p>{{ comment.content }}</p>
+        </div>
+    {% empty %}
+        <p>Aucun commentaire pour le moment.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="content" placeholder="Écrire un commentaire..." style="width:100%; height:80px;"></textarea>
+        <br><br>
+        <button class="btn">Envoyer</button>
+    </form>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if score %}
+<div class="score-box">
+    🎯 Votre score: {{ score }}%
+</div>
+{% endif %}
+
+<!-- 🌟 HERO -->
+<section class="hero">
+    <h1>🚀 Apprenez sans limite</h1>
+    <p>Des milliers de cours pour booster votre carrière et vos compétences</p>
+
+    <form method="GET" class="search-box">
+        <input type="text" name="q" placeholder="Rechercher un cours...">
+        <button type="submit">🔍</button>
+    </form>
+</section>
+
+<!-- 📊 STATS -->
+<section class="stats">
+    <div>📚 {{ courses|length }} cours</div>
+    <div>👨‍🎓 {{ students_count }} étudiants</div>
+    <div>👨‍🏫 {{ instructors_count }} instructeurs</div>
+    <div>⭐ 4.8/5 moyenne</div>
+    <div>🌐 {{ countries_count|default:"50+" }} pays desservis</div>
+</section>
+
+<!-- 🧭 CATEGORIES -->
+<section class="categories">
+    <h2>📂 Catégories populaires</h2>
+    <div class="cat-grid">
+        <div>💻 Développement</div>
+        <div>📈 Business</div>
+        <div>🎨 Design</div>
+        <div>📊 Marketing</div>
+        <div>🧠 Intelligence Artificielle</div>
+        <div>🔐 Cybersécurité</div>
+        <div>🎵 Musique</div>
+        <div>📸 Photographie</div>
+    </div>
+</section>
+
+<!-- 🔥 TOP COURSES -->
+<section class="top-courses">
+    <h2>🔥 Cours populaires</h2>
+</section>
+
+<div class="layout">
+
+    <!-- 📌 SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Filtres</h3>
+        <form method="GET">
+            <label>Niveau</label>
+            <select name="level">
+                <option value="">Tous</option>
+                <option>Débutant</option>
+                <option>Intermédiaire</option>
+                <option>Avancé</option>
+            </select>
+
+            <label>Prix</label>
+            <select name="price">
+                <option value="">Tous</option>
+                <option value="free">Gratuit</option>
+                <option value="paid">Payant</option>
+            </select>
+
+            <label>Durée</label>
+            <select name="duration">
+                <option value="">Toutes</option>
+                <option value="short">0-2h</option>
+                <option value="medium">2-10h</option>
+                <option value="long">10h+</option>
+            </select>
+
+            <button type="submit">Filtrer</button>
+        </form>
+    </aside>
+
+    <!-- 📚 COURSES -->
+    <div class="courses-grid">
+        {% for course in courses %}
+        <div class="course-card">
+            {% if course.is_new %}<span class="badge new">Nouveau</span>{% endif %}
+            {% if course.is_popular %}<span class="badge popular">Populaire</span>{% endif %}
+
+            <img src="{{ course.image|default:'https://via.placeholder.com/300x150' }}" class="course-img">
+
+            {% if course.preview_video %}
+            <video width="100%" controls>
+                <source src="{{ course.preview_video }}" type="video/mp4">
+            </video>
+            {% endif %}
+
+            <div class="content">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description|truncatechars:150 }}</p>
+
+                <div class="meta">
+                    <span>👨‍🏫 {{ course.instructor.username }}</span>
+                    <span>📘 {{ course.lesson_set.count }} leçons</span>
+                    <span>⏱ {{ course.duration|default:"N/A" }}</span>
+                </div>
+
+                <div class="rating">⭐ {{ course.rating|default:"4.5" }}/5</div>
+
+                {% if course.id in user_enrolled_courses %}
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ course.progress|default:40 }}%;"></div>
+                </div>
+                {% endif %}
+
+                <div class="price">
+                    {% if course.price == 0 %}<span class="free">Gratuit</span>
+                    {% else %}<span>{{ course.price }} $</span>{% endif %}
+                </div>
+
+                <div class="actions">
+                    {% if user.is_authenticated %}
+                        {% if course.id in user_enrolled_courses %}
+                            <a href="{% url 'lesson' course.lesson_set.first.id %}" class="btn green">Continuer</a>
+                        {% else %}
+                            <a href="{% url 'buy' course.id %}" class="btn blue">Acheter</a>
+                        {% endif %}
+                        {% if user.is_staff %}
+                            <a href="{% url 'edit_course' course.id %}" class="btn small">✏️ Éditer</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn blue">Connexion</a>
+                    {% endif %}
+                </div>
+
+                <div class="lessons">
+                    <strong>Leçons :</strong>
+                    <ul>
+                        {% for lesson in course.lesson_set.all|slice:":5" %}
+                            <li>{{ lesson.title }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                {% if course.lesson_set.first %}
+                <div class="quiz">
+                    <h4>Quiz rapide</h4>
+                    {% for q in course.lesson_set.first.quiz_set.all|slice:":2" %}
+                        <p>{{ q.question }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 💬 TESTIMONIALS -->
+<section class="testimonials">
+    <h2>💬 Témoignages</h2>
+    <div class="testi-grid">
+        <div>"Excellent cours !" ⭐⭐⭐⭐⭐</div>
+        <div>"Très clair et pratique"</div>
+        <div>"J'ai trouvé un job grâce à ça"</div>
+        <div>"Support rapide et efficace"</div>
+        <div>"Apprendre n'a jamais été aussi simple"</div>
+    </div>
+</section>
+
+<!-- 📧 NEWSLETTER -->
+<section class="newsletter">
+    <h2>📩 Rejoignez notre newsletter</h2>
+    <form>
+        <input type="email" placeholder="Votre email">
+        <button>S'inscrire</button>
+    </form>
+</section>
+
+<!-- 🚀 CTA -->
+<section class="cta">
+    <h2>Prêt à apprendre ?</h2>
+    <a href="#" class="btn cta-btn">Commencer maintenant</a>
+</section>
+
+<!-- 📄 PAGINATION -->
+<div class="pagination">
+    {% if courses.has_previous %}
+        <a href="?page={{ courses.previous_page_number }}">⬅️</a>
+    {% endif %}
+    <span>Page {{ courses.number }} / {{ courses.paginator.num_pages }}</span>
+    {% if courses.has_next %}
+        <a href="?page={{ courses.next_page_number }}">➡️</a>
+    {% endif %}
+</div>
+
+<style>
+body { background:#0f172a; color:white; font-family:Arial, sans-serif; margin:0; padding:0; }
+.hero { text-align:center; padding:50px 20px; }
+.search-box input { padding:12px; width:80%; max-width:400px; border-radius:8px; border:none; margin-right:5px; }
+.search-box button { padding:12px 15px; border-radius:8px; border:none; background:#6366f1; color:white; cursor:pointer; }
+.search-box button:hover { background:#4f46e5; }
+
+.stats { display:flex; justify-content:space-around; margin:30px 0; flex-wrap:wrap; gap:15px; }
+.categories { padding:30px 20px; }
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:15px; }
+.cat-grid div { background:#1e293b; padding:15px; border-radius:8px; text-align:center; cursor:pointer; transition:0.2s; word-wrap:break-word; }
+.cat-grid div:hover { transform:scale(1.05); background:#334155; }
+
+.layout { display:flex; gap:20px; padding:20px; flex-wrap:wrap; }
+.sidebar { width:100%; max-width:250px; background:#1e293b; padding:20px; border-radius:8px; flex-shrink:0; }
+.sidebar select, .sidebar button { width:100%; padding:8px; margin:5px 0; border-radius:6px; border:none; }
+.courses-grid { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+
+.course-card { background:#1e293b; border-radius:12px; overflow:hidden; position:relative; transition:0.3s; display:flex; flex-direction:column; }
+.course-card:hover { transform:scale(1.02); }
+.course-img { width:100%; height:auto; object-fit:cover; }
+.badge { position:absolute; top:10px; left:10px; padding:5px 10px; border-radius:5px; font-weight:bold; font-size:12px; }
+.new { background:#22c55e; }
+.popular { background:#f59e0b; }
+
+.content { padding:15px; display:flex; flex-direction:column; }
+.meta { display:flex; justify-content:space-between; font-size:13px; color:#94a3b8; margin:10px 0; flex-wrap:wrap; gap:10px; word-break:break-word; }
+.rating { margin-bottom:10px; }
+.progress { background:#334155; height:6px; border-radius:4px; margin-bottom:10px; }
+.progress-bar { height:100%; background:#22c55e; transition:0.3s; }
+.price { font-weight:bold; margin-bottom:10px; word-wrap:break-word; }
+.free { color:#22c55e; }
+
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.actions a, .btn { flex:1; text-align:center; padding:8px 12px; border-radius:6px; text-decoration:none; color:white; font-weight:bold; transition:0.2s; min-width:80px; word-wrap:break-word; }
+.blue { background:#3b82f6; }
+.green { background:#22c55e; }
+.small { background:#6366f1; }
+.actions a:hover, .btn:hover { opacity:0.9; transform:translateY(-2px); }
+
+.lessons ul { padding-left:15px; }
+.quiz { background:#334155; padding:10px; border-radius:6px; margin-top:10px; }
+
+.testimonials, .newsletter, .cta { text-align:center; margin:50px 20px; }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; }
+.testi-grid div { background:#1e293b; padding:15px; border-radius:8px; word-break:break-word; }
+
+.newsletter input { padding:10px; border-radius:6px; border:none; width:70%; max-width:300px; margin-right:5px; }
+.newsletter button { padding:10px 15px; border-radius:6px; border:none; background:#22c55e; color:white; cursor:pointer; }
+.newsletter button:hover { background:#16a34a; }
+
+.cta-btn { background:#6366f1; padding:12px 25px; display:inline-block; border-radius:8px; color:white; font-weight:bold; margin-top:15px; }
+.cta-btn:hover { background:#4f46e5; }
+
+.pagination { text-align:center; margin:30px 0; }
+.pagination a { margin:0 5px; padding:6px 12px; background:#3b82f6; color:white; border-radius:6px; text-decoration:none; }
+.pagination a:hover { opacity:0.9; }
+
+.score-box { background:#22c55e; padding:15px; text-align:center; margin:20px; border-radius:10px; font-weight:bold; font-size:16px; }
+
+@media screen and (max-width:1024px){
+    .layout { flex-direction:column; }
+    .sidebar { width:100%; max-width:none; }
+}
+
+@media screen and (max-width:768px){
+    .search-box input { width:100%; margin-bottom:10px; }
+    .actions { flex-direction:column; }
+    .stats { flex-direction:column; text-align:center; gap:10px; }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="moncash-container">
+
+    <!-- HEADER -->
+    <div class="moncash-header">
+        <h1>📱 Paiement MonCash</h1>
+        <p>Vous achetez : <strong>{{ course.title }}</strong></p>
+    </div>
+
+    <!-- INFO DU COURS -->
+    <div class="course-info">
+        <img src="{{ course.image|default:'https://via.placeholder.com/400x200' }}" alt="{{ course.title }}">
+        <div class="details">
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description|truncatechars:150 }}</p>
+            <p><strong>Instructor:</strong> {{ course.instructor.username }}</p>
+            <p><strong>Prix:</strong> {% if course.price == 0 %} Gratuit {% else %} {{ course.price }} $ {% endif %}</p>
+        </div>
+    </div>
+
+    <!-- FORMULAIRE MONCASH -->
+    <div class="payment-form">
+        <h3>💳 Informations MonCash</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label for="phone">Numéro MonCash :</label><br>
+            <input type="text" id="phone" name="phone" placeholder="509XXXXXXXX" required><br><br>
+
+            <label for="amount">Montant :</label><br>
+            <input type="text" id="amount" name="amount" value="{{ course.price }}" readonly><br><br>
+
+            <button type="submit" class="btn green">📱 Payer avec MonCash</button>
+        </form>
+    </div>
+
+    <!-- CONSEILS -->
+    <div class="moncash-tips">
+        <p>⚠️ Assurez-vous que votre numéro MonCash est correct avant de payer.</p>
+        <p>🎓 Après le paiement, vous pourrez accéder immédiatement aux leçons du cours.</p>
+    </div>
+
+</div>
+
+<!-- STYLES -->
+<style>
+.moncash-container {
+    max-width: 900px;
+    margin: auto;
+    background:#1e293b;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.moncash-header {
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.moncash-header h1 { font-size:28px; color:#f59e0b; margin-bottom:10px; }
+.moncash-header p { font-size:16px; color:#cbd5f5; }
+
+.course-info {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.course-info img {
+    width:400px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    flex-shrink:0;
+}
+
+.course-info .details {
+    flex:1;
+}
+
+.course-info h2 { color:white; font-size:22px; margin-bottom:10px; }
+.course-info p { color:#cbd5f5; margin:5px 0; }
+
+.payment-form {
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.payment-form h3 {
+    color:#22c55e;
+    margin-bottom:15px;
+}
+
+.payment-form input {
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    width:80%;
+    max-width:300px;
+    margin-bottom:10px;
+}
+
+.payment-form .btn {
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.payment-form .btn:hover {
+    transform:translateY(-3px);
+    opacity:0.9;
+}
+
+.btn.green { background:#22c55e; }
+.btn.green:hover { background:#16a34a; }
+
+.moncash-tips {
+    margin-top:30px;
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+    color:#fef3c7;
+    font-size:14px;
+}
+</style>
+
+{% endblock %}

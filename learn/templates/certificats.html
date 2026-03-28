@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Mes Certificats</h1>
+
+<p>
+Félicitations pour vos efforts ! Voici vos certificats obtenus après avoir terminé vos cours.
+Continuez à apprendre pour débloquer plus de récompenses.
+</p>
+
+{% for cert in certificates %}
+<div class="card" style="text-align:center;">
+
+    <h2>Certificat de réussite</h2>
+
+    <p>
+        Ceci certifie que <strong>{{ cert.user.username }}</strong>
+        a complété avec succès le cours :
+    </p>
+
+    <h3>{{ cert.course.title }}</h3>
+
+    <p>Date : {{ cert.date }}</p>
+
+    <div style="border-top:1px solid #ccc; margin-top:20px; padding-top:10px;">
+        <em>Signature de l'instructeur</em>
+    </div>
+
+</div>
+{% empty %}
+<p>Vous n'avez pas encore de certificat.</p>
+{% endfor %}
+
+{% endblock %}

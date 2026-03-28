@@ -1,0 +1,87 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultats du Quiz - {{ lesson.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Styles simples pour la page de résultat */
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .notification { background: #f5f5f5; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+        .result-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .result-table th, .result-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .result-table th { background-color: #eee; }
+        #notif-count { font-weight: bold; color: red; }
+    </style>
+</head>
+<body>
+    <h1>Résultats du Quiz: {{ lesson.title }}</h1>
+
+    <!-- SECTION: Notifications -->
+    <div id="notifications">
+        <h2>Notifications (<span id="notif-count">0</span>)</h2>
+        <div id="notif-list"></div>
+    </div>
+
+    <!-- SECTION: Tableau des résultats -->
+    <h2>Scores des participants</h2>
+    <table class="result-table">
+        <thead>
+            <tr>
+                <th>Utilisateur</th>
+                <th>Score (%)</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.user.username }}</td>
+                <td>{{ result.score }}</td>
+                <td>{{ result.created_at|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Aucun résultat pour le moment.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- SECTION: Bouton retour -->
+    <p><a href="{% url 'courses_page' %}">← Retour aux cours</a></p>
+
+    <!-- ===================== WEBSOCKET NOTIFICATIONS ===================== -->
+    <script>
+        // Connecte à WebSocket notifications
+        const ws = new WebSocket("ws://localhost:8000/ws/notifications/");
+
+        ws.onopen = () => {
+            console.log("WebSocket ouvert ✅");
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            console.log("Notification reçue:", data);
+
+            // Ajoute la notification à la liste
+            const notifList = document.getElementById('notif-list');
+            const notifCountElem = document.getElementById('notif-count');
+
+            const div = document.createElement('div');
+            div.classList.add('notification');
+            div.innerText = data.message;
+            notifList.prepend(div);
+
+            // Met à jour le compteur
+            let count = parseInt(notifCountElem.innerText);
+            notifCountElem.innerText = count + 1;
+        };
+
+        ws.onclose = () => {
+            console.log("WebSocket fermé ❌");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <!-- ========================= -->
+    <!-- 📚 CREATE LESSON -->
+    <!-- ========================= -->
+    <div class="content-card lesson-card">
+        <h1>📚 Ajouter une nouvelle leçon</h1>
+        <p class="subtitle">Créez une leçon claire et engageante pour vos étudiants.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="grid-2">
+
+                <!-- Cours -->
+                <div class="form-group">
+                    <label>Cours associé</label>
+                    <select name="course" required>
+                        {% for course in courses %}
+                            <option value="{{ course.id }}">{{ course.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Niveau -->
+                <div class="form-group">
+                    <label>Niveau</label>
+                    <select name="level">
+                        <option value="debutant">Débutant</option>
+                        <option value="intermediaire">Intermédiaire</option>
+                        <option value="avance">Avancé</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Titre -->
+            <div class="form-group">
+                <label>Titre de la leçon</label>
+                <input type="text" name="title" placeholder="Ex: Introduction au Python" required>
+            </div>
+
+            <!-- Vidéo & Durée -->
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>URL vidéo</label>
+                    <input type="url" name="video_url" id="video_url" placeholder="https://youtube.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Durée (minutes)</label>
+                    <input type="number" name="duration" placeholder="Ex: 10">
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="form-group" id="video-preview-container">
+                <label>Aperçu vidéo</label>
+                <iframe id="video-preview"></iframe>
+            </div>
+
+            <!-- Contenu -->
+            <div class="form-group">
+                <label>Contenu de la leçon</label>
+                <textarea name="content" placeholder="Décris la leçon ici..." required></textarea>
+            </div>
+
+            <!-- Accès -->
+            <div class="form-group">
+                <label>Type d’accès</label>
+                <select name="is_free">
+                    <option value="false">💰 Payant</option>
+                    <option value="true">🆓 Gratuit</option>
+                </select>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">🚀 Publier la leçon</button>
+                <a href="{% url 'admin_dashboard' %}" class="btn-secondary">Annuler</a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ========================= -->
+    <!-- 🧠 CREATE QUIZ -->
+    <!-- ========================= -->
+    <div class="content-card quiz-card">
+        <h2>🧠 Ajouter un Quiz</h2>
+        <p class="subtitle">Renforce l’apprentissage avec des questions interactives.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Question</label>
+                <input type="text" name="question" placeholder="Ex: Qu'est-ce que Python ?" required>
+            </div>
+
+            <div class="grid-2">
+                <input type="text" name="option1" placeholder="Option 1" required>
+                <input type="text" name="option2" placeholder="Option 2" required>
+            </div>
+
+            <div class="grid-2">
+                <input type="text" name="option3" placeholder="Option 3">
+                <input type="text" name="option4" placeholder="Option 4">
+            </div>
+
+            <div class="form-group">
+                <label>Bonne réponse</label>
+                <input type="text" name="correct_answer" placeholder="Ex: Option 1" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-success">✅ Créer le quiz</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+<!-- ADMIN QUICK LINKS -->
+{% if user.is_staff %}
+<div class="admin-links">
+    {% for course in courses %}
+        {% for lesson in course.lesson_set.all %}
+            <a href="{% url 'generate_quiz' lesson.id %}" class="btn-admin">
+                🤖 Générer Quiz pour {{ lesson.title }}
+            </a>
+        {% endfor %}
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- ========================= -->
+<!-- 🎨 STYLE -->
+<!-- ========================= -->
+<style>
+.page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* CARD */
+.content-card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+}
+.content-card:hover {
+    transform: translateY(-5px);
+}
+
+.quiz-card {
+    border-left: 6px solid #22c55e;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+    color: #facc15;
+}
+
+.subtitle {
+    color: #cbd5f5;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+/* GRID */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* FORM */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #facc15;
+}
+
+/* INPUTS */
+input, select, textarea {
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #6366f1;
+}
+
+textarea {
+    min-height: 150px;
+}
+
+/* VIDEO PREVIEW */
+#video-preview-container {
+    display: none;
+}
+#video-preview {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    border: none;
+}
+
+/* BUTTONS */
+.form-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: #6366f1;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-secondary {
+    background: #374151;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-secondary:hover { opacity: 0.9; }
+
+.btn-success {
+    background: #22c55e;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.2s;
+}
+.btn-success:hover { transform: translateY(-2px); }
+
+/* ADMIN LINKS */
+.admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+.btn-admin {
+    background: #f59e0b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-admin:hover { transform: translateY(-2px); }
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .form-actions { flex-direction: column; }
+}
+</style>
+
+<!-- ========================= -->
+<!-- 🎬 SCRIPT VIDEO -->
+<!-- ========================= -->
+<script>
+const input = document.getElementById("video_url");
+const preview = document.getElementById("video-preview");
+const container = document.getElementById("video-preview-container");
+
+input.addEventListener("input", () => {
+    if(input.value){
+        container.style.display = "block";
+        preview.src = input.value;
+    } else {
+        container.style.display = "none";
+        preview.src = "";
+    }
+});
+</script>
+
+{% endblock %}

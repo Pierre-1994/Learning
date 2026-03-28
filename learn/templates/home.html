@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== ANIMATION APPARITION ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== CONTENEUR ===== */
+.courses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 10px;
+}
+
+/* ===== CARTE ===== */
+.course-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Hover carte */
+.course-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== IMAGE ===== */
+.course-image {
+    height: 140px;
+    background: linear-gradient(135deg, #007BFF, #00c6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: white;
+}
+
+/* ===== CONTENU ===== */
+.course-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.course-content h3 {
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.course-content p {
+    flex-grow: 1;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* ===== PRIX ===== */
+.price-badge {
+    background: linear-gradient(45deg, #28a745, #34d058);
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    width: fit-content;
+    margin-bottom: 15px;
+}
+
+/* ===== BOUTON ===== */
+.buy-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(45deg, #007BFF, #0056b3);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Animation bouton */
+.buy-btn:hover {
+    background: linear-gradient(45deg, #0056b3, #003f7f);
+    transform: scale(1.05);
+}
+
+/* ===== TITRE ===== */
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    animation: fadeInUp 0.5s ease;
+}
+</style>
+
+<h1 class="page-title">🔥 Cours populaires</h1>
+
+<div class="courses-container">
+
+    {% for course in courses %}
+    <div class="course-card" style="animation-delay: {{ forloop.counter0 }}00ms;">
+
+        <!-- IMAGE -->
+        <div class="course-image">
+            📚
+        </div>
+
+        <!-- CONTENU -->
+        <div class="course-content">
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description|truncatewords:15 }}</p>
+
+            <!-- PRIX -->
+            <div class="price-badge">
+                {{ course.price }} $
+            </div>
+
+            <!-- BOUTON -->
+            <a href="/buy/{{ course.id }}/">
+                <button class="buy-btn">Acheter</button>
+            </a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

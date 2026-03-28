@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Notifications</h2>
+<ul id="notifications-list">
+    {% for notification in notifications %}
+        <li data-id="{{ notification.id }}" class="{% if not notification.is_read %}unread{% endif %}">
+            {{ notification.message }} - {{ notification.created_at|date:"d M Y H:i" }}
+            {% if not notification.is_read %}
+                <button class="mark-read">Marquer comme lue</button>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Aucune notification pour le moment.</li>
+    {% endfor %}
+</ul>
+
+<script>
+document.querySelectorAll('.mark-read').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const li = this.closest('li');
+        const notifId = li.dataset.id;
+
+        fetch(`/dashboard/notifications/read/${notifId}/`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                li.classList.remove('unread');
+                this.remove();
+            }
+        });
+    });
+});
+</script>
+
+<style>
+.unread { font-weight: bold; background-color: #f0f8ff; padding: 5px; margin: 3px 0; border-radius: 4px; }
+button.mark-read { margin-left: 10px; padding: 3px 6px; cursor: pointer; }
+</style>
+{% endblock %}

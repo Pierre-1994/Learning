@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Bienvenue, {{ request.user.username }} !</h1>
+
+{% if user.is_staff %}
+<h2>📊 Admin Dashboard</h2>
+
+<div class="cards-container">
+    <div class="card">
+        <h3>Cours disponibles</h3>
+        <p>{{ courses.count }} cours</p>
+    </div>
+    <div class="card">
+        <h3>Inscriptions</h3>
+        <p>{{ users.count }} utilisateurs inscrits</p>
+    </div>
+    <div class="card">
+        <h3>Créer un cours</h3>
+        <a href="{% url 'create_course' %}"><button>Créer</button></a>
+    </div>
+</div>
+
+<h2>Liste des cours</h2>
+<div class="cards-container">
+    {% for course in courses %}
+    <div class="card">
+        <img src="{{ course.image }}" alt="image" style="width:100%; border-radius:8px;">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description|truncatechars:100 }}</p>
+        <a href="{% url 'course_detail' course.id %}"><button>Voir cours</button></a>
+    </div>
+    {% empty %}
+    <p>Aucun cours disponible.</p>
+    {% endfor %}
+</div>
+
+
+<div class="dashboard-container">
+
+    <!-- MENU VERTICAL -->
+    <nav class="dashboard-menu">
+        <h2>Mon Dashboard</h2>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">🏠 Accueil</a></li>
+            <li><a href="{% url 'enrollments' %}">🎓 Mes cours</a></li>
+            <li><a href="{% url 'progression' %}">📊 Progression</a></li>
+            <li><a href="{% url 'certificats' %}">📜 Certificats</a></li>
+            <li><a href="{% url 'comments_dashboard' %}">💬 Commentaires</a></li>
+            <li><a href="{% url 'settings' %}">⚙️ Paramètres</a></li>
+        </ul>
+    </nav>
+</div>
+
+{% else %}
+<h2>📚 Mes Cours</h2>
+<div class="cards-container">
+    {% for enrollment in enrollments %}
+    <div class="card">
+        <img src="{{ enrollment.course.image }}" alt="image" style="width:100%; border-radius:8px;">
+        <h3>{{ enrollment.course.title }}</h3>
+        <p>{{ enrollment.course.description|truncatechars:100 }}</p>
+        <a href="{% url 'lesson' enrollment.course.lesson_set.first.id %}"><button>Continuer</button></a>
+        <p>Progression: {{ enrollment.course.progress_set.get(user=request.user).percent }}%</p>
+    </div>
+    {% empty %}
+    <p>Vous n'êtes inscrit à aucun cours.</p>
+    {% endfor %}
+</div>
+
+{% endif %}
+
+<style>
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+.card img {
+    max-height: 150px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+</style>
+{% endblock %}

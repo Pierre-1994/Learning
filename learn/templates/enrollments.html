@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Mes cours inscrits</h1>
+{% for e in enrollments %}
+<div class="card">
+    <h3>{{ e.course.title }}</h3>
+    <p>{{ e.course.description }}</p>
+    <a href="{% url 'lesson' e.course.id %}" class="btn">Voir le cours</a>
+</div>
+{% empty %}
+<p>Aucun cours pour le moment</p>
+{% endfor %}
+{% endblock %}

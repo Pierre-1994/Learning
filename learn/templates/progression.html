@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Ma progression</h1>
+
+<p>
+Suivez votre progression dans chaque cours. Plus vous avancez, plus vous vous rapprochez
+de la maîtrise complète !
+</p>
+
+{% for progress in progresses %}
+<div class="card">
+
+    <h3>{{ progress.course.title }}</h3>
+
+    <p>Progression : {{ progress.percent }}%</p>
+
+    <div style="background:#ddd; border-radius:10px;">
+        <div style="
+            width:{{ progress.percent }}%;
+            background:linear-gradient(90deg,#00c6ff,#0072ff);
+            color:white;
+            padding:5px;
+            border-radius:10px;">
+            {{ progress.percent }}%
+        </div>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}
